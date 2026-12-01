@@ -1033,3 +1033,22 @@
   - action: switch.turn_off
     target:
       entity_id: switch.heru_boost_mode
+- id: terrasse_radio_startlautstaerke
+  alias: 'Terrasse Radio: Start immer mit Lautstärke 30 %'
+  description: Setzt bei jedem Start (aus/pausiert → spielt) die Lautstärke auf 30 %,
+    egal wie das Radio gestartet wurde.
+  mode: restart
+  triggers:
+  - trigger: state
+    entity_id: media_player.terasse_radio
+    from:
+    - 'off'
+    - idle
+    - paused
+    to: playing
+  actions:
+  - action: media_player.volume_set
+    target:
+      entity_id: media_player.terasse_radio
+    data:
+      volume_level: 0.3
