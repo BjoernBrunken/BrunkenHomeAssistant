@@ -317,6 +317,20 @@
     target:
       entity_id: script.yamaha_input_chromecast
   id: 06913b5187604d17a8c9e524c0214f85
+- id: cube_kuche_seite_5_star_fm
+  alias: Cube Küche – Seite 5 – Star FM
+  triggers:
+  - trigger: mqtt
+    topic: zigbee2mqtt/MainHouse-Kitchen_cube/action
+  conditions:
+  - condition: template
+    value_template: '{{ trigger.payload in [''flip90'', ''flip180''] and states(''sensor.mainhouse_kitchen_cube_side'')
+      == ''5'' }}'
+  actions:
+  - action: script.turn_on
+    target:
+      entity_id: script.yamaha_star_fm
+  mode: single
 - alias: Cube Küche – Drehen rechts – Lauter
   trigger:
   - platform: mqtt
