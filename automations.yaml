@@ -412,11 +412,11 @@
   mode: single
 - id: exterior_south_backstop_off
   alias: Exterior_South_Backstop_OFF
-  description: Sicherheits-Aus um 07:00 falls Fassadenlampen noch brennen (z.B. nach
-    HA-Neustart)
+  description: Sicherheits-Aus um 11:00 falls Fassadenlampen noch brennen (z.B. nach
+    HA-Neustart). Nicht früher, da im Winter Sonnenaufgang erst gegen 09 Uhr.
   triggers:
   - trigger: time
-    at: 07:00:00
+    at: '11:00:00'
   conditions:
   - condition: state
     entity_id: switch.0x7cc6b6fffee7895e
@@ -694,11 +694,11 @@
   mode: single
 - id: exterior_east_backstop_off
   alias: Exterior_East_Backstop_OFF
-  description: Sicherheits-Aus um 07:00 falls Fassadenlampen noch brennen (z.B. nach
-    HA-Neustart)
+  description: Sicherheits-Aus um 11:00 falls Fassadenlampen noch brennen (z.B. nach
+    HA-Neustart). Nicht früher, da im Winter Sonnenaufgang erst gegen 09 Uhr.
   triggers:
   - trigger: time
-    at: 07:00:00
+    at: '11:00:00'
   conditions:
   - condition: state
     entity_id: switch.mainhouse_exterior_light_east
