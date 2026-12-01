@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Configuration du nom et de l'appareil.",
+        "data": {
+          "device_name": "Nom",
+          "host_name": "Nom de domaine ou adresse IP",
+          "host_port": "Numéro de port",
+          "fan_control": "Activer le contrôle du ventilateur"
+        },
+        "data_description": {
+          "fan_control": "⚠️ **ATTENTION:**\nLe contrôle du ventilateur est une fonctionnalité avancée et ne doit être utilisé que par des utilisateurs qui la comprennent. Voir le README pour plus d'informations."
+        }
+      }
+    },
+    "error": {
+      "failed_to_connect": "Impossible de se connecter à l'appareil."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "description": "Configuration de l'appareil.",
+        "data": {
+          "host_name": "Nom de domaine ou adresse IP",
+          "host_port": "Numéro de port",
+          "scan_interval": "Intervalle d'interrogation (secondes)"
+        },
+        "data_description": {
+          "scan_interval": "Fréquence de lecture de l'appareil. Par défaut 15. Un intervalle plus long réduit le trafic Modbus et les entrées de l'historique, mais les mises à jour sont plus lentes."
+        }
+      }
+    },
+    "error": {
+      "failed_to_connect": "Impossible de se connecter à l'appareil."
+    }
+  },
+  "exceptions": {
+    "write_failed": {
+      "message": "Échec de l'écriture de {address} sur l'appareil HERU : {error}"
+    }
+  }
+}

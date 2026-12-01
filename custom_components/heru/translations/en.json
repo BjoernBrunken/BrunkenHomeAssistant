@@ -1,0 +1,44 @@
+{
+    "config": {
+        "step": {
+            "user": {
+                "description": "Configuration of name and unit.",
+                "data": {
+                    "device_name": "Name",
+                    "host_name": "Host name or IP address",
+                    "host_port": "Port number",
+                    "fan_control": "Enable fan control"
+                },
+                "data_description": {
+                    "fan_control": "⚠️ **WARNING:**\nThe fan control is an advanced feature and should only be used by users that understand it. See the README for more information."
+                }
+            }
+        },
+        "error": {
+            "failed_to_connect": "Failed to connect to unit."
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "description": "Configuration of unit.",
+                "data": {
+                    "host_name": "Host name or IP address",
+                    "host_port": "Port number",
+                    "scan_interval": "Poll interval (seconds)"
+                },
+                "data_description": {
+                    "scan_interval": "How often the unit is read. Default 15. A longer interval means less Modbus traffic and fewer recorder rows, but slower updates."
+                }
+            }
+        },
+        "error": {
+            "failed_to_connect": "Failed to connect to unit."
+        }
+    },
+    "exceptions": {
+        "write_failed": {
+            "message": "Failed to write {address} to the HERU unit: {error}"
+        }
+    }
+}

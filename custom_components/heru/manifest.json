@@ -1,0 +1,19 @@
+{
+    "codeowners": [
+        "@toringer"
+    ],
+    "config_flow": true,
+    "dependencies": [],
+    "documentation": "https://github.com/toringer/home-assistant-heru/",
+    "domain": "heru",
+    "iot_class": "local_polling",
+    "issue_tracker": "https://github.com/toringer/home-assistant-heru/issues",
+    "loggers": [
+        "pymodbus"
+    ],
+    "name": "HERU",
+    "requirements": [
+        "pymodbus>=3.11.2"
+    ],
+    "version": "v1.1.7"
+}
