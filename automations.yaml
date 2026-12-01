@@ -999,3 +999,37 @@
         target:
           entity_id: media_player.terasse_radio
   mode: restart
+- id: heru_boost_bad_luftfeuchte
+  alias: 'HERU: Boost bei hoher Luftfeuchte im Bad'
+  description: Boost ab 60 % rel. Feuchte im Bad, aus unter 50 % (5 min) bzw. spätestens
+    nach 60 min. Greift nicht, wenn Boost schon manuell an ist.
+  mode: single
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.mainhouse_bath_temp_humidity
+    above: 60
+    for:
+      minutes: 1
+  conditions:
+  - condition: state
+    entity_id: switch.heru_boost_mode
+    state: 'off'
+  - condition: state
+    entity_id: switch.heru_power
+    state: 'on'
+  actions:
+  - action: switch.turn_on
+    target:
+      entity_id: switch.heru_boost_mode
+  - wait_for_trigger:
+    - trigger: numeric_state
+      entity_id: sensor.mainhouse_bath_temp_humidity
+      below: 50
+      for:
+        minutes: 5
+    timeout:
+      minutes: 60
+    continue_on_timeout: true
+  - action: switch.turn_off
+    target:
+      entity_id: switch.heru_boost_mode
