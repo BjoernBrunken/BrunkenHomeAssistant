@@ -1066,3 +1066,83 @@
       entity_id: media_player.terasse_radio
     data:
       volume_level: 0.3
+- id: heru_benachrichtigung_aus_offline
+  alias: 'HERU: Push bei Anlage aus / keine Verbindung'
+  description: Push ans Handy, wenn die Lüftung länger als 1 h ausgeschaltet ist
+    oder länger als 2 h nicht erreichbar. Entwarnung, sobald sie wieder läuft.
+  mode: queued
+  triggers:
+  - trigger: state
+    entity_id: switch.heru_power
+    to: 'off'
+    for:
+      hours: 1
+    id: aus
+  - trigger: state
+    entity_id: switch.heru_power
+    to: unavailable
+    for:
+      hours: 2
+    id: offline
+  - trigger: state
+    entity_id: switch.heru_power
+    from:
+    - 'off'
+    - unavailable
+    to: 'on'
+    id: wieder_an
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: aus
+      sequence:
+      - action: notify.mobile_app_bbr_mobil
+        data:
+          title: Lüftung ist aus
+          message: Die HERU-Lüftungsanlage ist seit über 1 Stunde ausgeschaltet.
+          data:
+            tag: heru
+            channel: Lüftung
+            importance: high
+            notification_icon: mdi:hvac-off
+            color: '#f57c00'
+            clickAction: /lovelace/lueftung
+    - conditions:
+      - condition: trigger
+        id: offline
+      sequence:
+      - action: notify.mobile_app_bbr_mobil
+        data:
+          title: Lüftung nicht erreichbar
+          message: Seit über 2 Stunden keine Verbindung zur HERU-Lüftungsanlage. Die
+            Anlage läuft vermutlich weiter, aber Home Assistant sieht keine Werte.
+          data:
+            tag: heru
+            channel: Lüftung
+            importance: high
+            notification_icon: mdi:lan-disconnect
+            color: '#f57c00'
+            clickAction: /lovelace/lueftung
+    - conditions:
+      - condition: trigger
+        id: wieder_an
+      - condition: template
+        value_template: >-
+          {% set dauer = (now() - trigger.from_state.last_changed).total_seconds() %}
+          {{ (trigger.from_state.state == 'off' and dauer >= 3600)
+             or (trigger.from_state.state == 'unavailable' and dauer >= 7200) }}
+      sequence:
+      - action: notify.mobile_app_bbr_mobil
+        data:
+          title: Lüftung läuft wieder
+          message: >-
+            Die HERU-Lüftungsanlage ist wieder in Betrieb
+            ({{ 'war ausgeschaltet' if trigger.from_state.state == 'off' else 'Verbindung war unterbrochen' }}
+            seit {{ as_local(trigger.from_state.last_changed).strftime('%d.%m. %H:%M') }} Uhr).
+          data:
+            tag: heru
+            channel: Lüftung
+            notification_icon: mdi:hvac
+            color: '#388e3c'
+            clickAction: /lovelace/lueftung
