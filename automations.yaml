@@ -957,11 +957,11 @@
             }} °C). Gateway, maserver oder Sensor-Batterie prüfen.
   mode: queued
 - id: '1792000000011'
-  alias: 'Bad: Licht an → warmweiß 40 % + Groove Salad'
+  alias: 'Bad: Licht an → warmweiß 40 %'
   description: 'Wenn das Bad-Licht angeht (Schalter, App oder Dashboard): Spots auf
-    warmweiß 2700 K / 40 % und MoOde-Player (media_player.terasse_radio, steht jetzt
-    im Bad) spielt SomaFM Groove Salad. Licht aus → Musik aus. Ausnahme: Wurde das
-    Licht durch eine der Bad-Szenen eingeschaltet, bleibt die Szenenfarbe.'
+    warmweiß 2700 K / 40 %. Ausnahme: Wurde das Licht durch eine der Bad-Szenen eingeschaltet,
+    bleibt die Szenenfarbe. Licht aus → läuft der MoOde-Player im Bad (media_player.terasse_radio),
+    wird er gestoppt. (Radio-Autostart beim Einschalten am 2026-12-12 entfernt.)'
   triggers:
   - trigger: state
     entity_id: light.mainhouse_bath_grp
@@ -993,13 +993,6 @@
           data:
             brightness_pct: 40
             color_temp_kelvin: 2700
-      - action: media_player.play_media
-        continue_on_error: true
-        target:
-          entity_id: media_player.terasse_radio
-        data:
-          media_content_id: https://ice2.somafm.com/groovesalad-256-mp3
-          media_content_type: music
     - conditions:
       - condition: trigger
         id: aus
