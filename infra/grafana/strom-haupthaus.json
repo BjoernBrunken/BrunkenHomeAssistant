@@ -1,0 +1,891 @@
+{
+ "uid": "strom",
+ "title": "Strom Haupthaus",
+ "tags": [
+  "strom",
+  "tibber"
+ ],
+ "timezone": "browser",
+ "refresh": "30s",
+ "time": {
+  "from": "now-24h",
+  "to": "now"
+ },
+ "schemaVersion": 39,
+ "panels": [
+  {
+   "type": "stat",
+   "title": "Leistung jetzt",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT last(\"value\") FROM \"W\" WHERE \"entity_id\"='tibber_pulse_haupthaus_power' AND $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "watt",
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "yellow",
+        "value": 6000
+       },
+       {
+        "color": "red",
+        "value": 10000
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "area",
+    "textMode": "value",
+    "justifyMode": "center"
+   },
+   "id": 1,
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 5,
+    "h": 4
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Verbrauch heute",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT last(\"value\") FROM \"kWh\" WHERE \"entity_id\"='tibber_pulse_haupthaus_accumulated_consumption' AND $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "kwatth",
+     "decimals": 1,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "area",
+    "textMode": "value",
+    "justifyMode": "center"
+   },
+   "id": 2,
+   "gridPos": {
+    "x": 5,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   },
+   "timeFrom": "now/d",
+   "hideTimeOverride": false
+  },
+  {
+   "type": "stat",
+   "title": "Kosten heute",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT last(\"value\") FROM \"SEK\" WHERE \"entity_id\"='tibber_pulse_haupthaus_accumulated_cost' AND $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencySEK",
+     "decimals": 2,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "area",
+    "textMode": "value",
+    "justifyMode": "center"
+   },
+   "id": 3,
+   "gridPos": {
+    "x": 9,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   },
+   "timeFrom": "now/d",
+   "hideTimeOverride": false
+  },
+  {
+   "type": "stat",
+   "title": "Strompreis jetzt",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT last(\"value\") FROM \"SEK/kWh\" WHERE \"entity_id\"='haupthaus_electricity_price' AND $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "suffix: SEK/kWh",
+     "decimals": 2,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "yellow",
+        "value": 1.5
+       },
+       {
+        "color": "red",
+        "value": 3
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "area",
+    "textMode": "value",
+    "justifyMode": "center"
+   },
+   "id": 4,
+   "gridPos": {
+    "x": 13,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Spitze heute",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"W\" WHERE \"entity_id\"='tibber_pulse_haupthaus_power' AND $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "watt",
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "yellow",
+        "value": 8000
+       },
+       {
+        "color": "red",
+        "value": 12000
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "area",
+    "textMode": "value",
+    "justifyMode": "center"
+   },
+   "id": 5,
+   "gridPos": {
+    "x": 17,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   },
+   "timeShift": null,
+   "timeFrom": "now/d",
+   "hideTimeOverride": false
+  },
+  {
+   "type": "stat",
+   "title": "Max. Phasenstrom",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"A\" WHERE \"entity_id\"=~/^tibber_pulse_haupthaus_current_l[123]$/ AND $timeFilter"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "amp",
+     "decimals": 1,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "yellow",
+        "value": 16
+       },
+       {
+        "color": "red",
+        "value": 18
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "colorMode": "value",
+    "graphMode": "area",
+    "textMode": "value",
+    "justifyMode": "center"
+   },
+   "id": 6,
+   "gridPos": {
+    "x": 21,
+    "y": 0,
+    "w": 3,
+    "h": 4
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Leistung Haupthaus",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT mean(\"value\") FROM \"W\" WHERE \"entity_id\"='tibber_pulse_haupthaus_power' AND $timeFilter GROUP BY time($__interval) fill(none)",
+     "alias": "Leistung"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"W\" WHERE \"entity_id\"='tibber_pulse_haupthaus_power' AND $timeFilter GROUP BY time($__interval) fill(none)",
+     "alias": "Spitze"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT mean(\"value\") FROM \"W\" WHERE \"entity_id\"='heating_pump_main_power' AND $timeFilter GROUP BY time($__interval) fill(previous)",
+     "alias": "Heizungspumpe"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "watt",
+     "custom": {
+      "lineWidth": 1,
+      "fillOpacity": 10,
+      "showPoints": "never",
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "mean",
+      "max"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   },
+   "id": 7,
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 24,
+    "h": 9
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Ströme pro Phase (Sicherung 20 A)",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"A\" WHERE \"entity_id\"='tibber_pulse_haupthaus_current_l1' AND $timeFilter GROUP BY time($__interval) fill(none)",
+     "alias": "L1"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"A\" WHERE \"entity_id\"='tibber_pulse_haupthaus_current_l2' AND $timeFilter GROUP BY time($__interval) fill(none)",
+     "alias": "L2"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"A\" WHERE \"entity_id\"='tibber_pulse_haupthaus_current_l3' AND $timeFilter GROUP BY time($__interval) fill(none)",
+     "alias": "L3"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "amp",
+     "custom": {
+      "lineWidth": 1,
+      "fillOpacity": 10,
+      "showPoints": "never",
+      "spanNulls": true,
+      "thresholdsStyle": {
+       "mode": "line+area"
+      }
+     },
+     "min": 0,
+     "max": 22,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 18
+       },
+       {
+        "color": "red",
+        "value": 20
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "mean",
+      "max"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   },
+   "id": 8,
+   "gridPos": {
+    "x": 0,
+    "y": 13,
+    "w": 16,
+    "h": 9
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Spannung pro Phase",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT mean(\"value\") FROM \"V\" WHERE \"entity_id\"='tibber_pulse_haupthaus_voltage_phase1' AND $timeFilter GROUP BY time($__interval) fill(none)",
+     "alias": "L1"
+    },
+    {
+     "refId": "B",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT mean(\"value\") FROM \"V\" WHERE \"entity_id\"='tibber_pulse_haupthaus_voltage_phase2' AND $timeFilter GROUP BY time($__interval) fill(none)",
+     "alias": "L2"
+    },
+    {
+     "refId": "C",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT mean(\"value\") FROM \"V\" WHERE \"entity_id\"='tibber_pulse_haupthaus_voltage_phase3' AND $timeFilter GROUP BY time($__interval) fill(none)",
+     "alias": "L3"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "volt",
+     "custom": {
+      "lineWidth": 1,
+      "fillOpacity": 10,
+      "showPoints": "never",
+      "spanNulls": true
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "mean",
+      "max"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   },
+   "id": 9,
+   "gridPos": {
+    "x": 16,
+    "y": 13,
+    "w": 8,
+    "h": 9
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   }
+  },
+  {
+   "type": "barchart",
+   "title": "Verbrauch pro Stunde",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"kWh\" WHERE \"entity_id\"='tibber_pulse_haupthaus_accumulated_consumption_current_hour' AND $timeFilter GROUP BY time(1h) fill(none) tz('Europe/Stockholm')",
+     "alias": "kWh"
+    }
+   ],
+   "interval": "1h",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "kwatth",
+     "decimals": 1,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "blue"
+     },
+     "custom": {
+      "fillOpacity": 80,
+      "lineWidth": 0
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "xTickLabelRotation": -45,
+    "xTickLabelSpacing": 100,
+    "showValue": "auto",
+    "legend": {
+     "showLegend": false
+    },
+    "barWidth": 0.8,
+    "tooltip": {
+     "mode": "single"
+    }
+   },
+   "id": 10,
+   "gridPos": {
+    "x": 0,
+    "y": 22,
+    "w": 12,
+    "h": 9
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   },
+   "timeFrom": "48h"
+  },
+  {
+   "type": "barchart",
+   "title": "Verbrauch pro Tag",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"kWh\" WHERE \"entity_id\"='tibber_pulse_haupthaus_accumulated_consumption' AND $timeFilter GROUP BY time(1d) fill(none) tz('Europe/Stockholm')",
+     "alias": "kWh"
+    }
+   ],
+   "interval": "1d",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "kwatth",
+     "decimals": 1,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "purple"
+     },
+     "custom": {
+      "fillOpacity": 80,
+      "lineWidth": 0
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "xTickLabelRotation": -45,
+    "xTickLabelSpacing": 100,
+    "showValue": "auto",
+    "legend": {
+     "showLegend": false
+    },
+    "barWidth": 0.8,
+    "tooltip": {
+     "mode": "single"
+    }
+   },
+   "id": 11,
+   "gridPos": {
+    "x": 12,
+    "y": 22,
+    "w": 6,
+    "h": 9
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   },
+   "timeFrom": "30d"
+  },
+  {
+   "type": "barchart",
+   "title": "Kosten pro Tag",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT max(\"value\") FROM \"SEK\" WHERE \"entity_id\"='tibber_pulse_haupthaus_accumulated_cost' AND $timeFilter GROUP BY time(1d) fill(none) tz('Europe/Stockholm')",
+     "alias": "SEK"
+    }
+   ],
+   "interval": "1d",
+   "fieldConfig": {
+    "defaults": {
+     "unit": "currencySEK",
+     "decimals": 1,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "orange"
+     },
+     "custom": {
+      "fillOpacity": 80,
+      "lineWidth": 0
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "xTickLabelRotation": -45,
+    "xTickLabelSpacing": 100,
+    "showValue": "auto",
+    "legend": {
+     "showLegend": false
+    },
+    "barWidth": 0.8,
+    "tooltip": {
+     "mode": "single"
+    }
+   },
+   "id": 12,
+   "gridPos": {
+    "x": 18,
+    "y": 22,
+    "w": 6,
+    "h": 9
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   },
+   "timeFrom": "30d"
+  },
+  {
+   "type": "timeseries",
+   "title": "Strompreis (Tibber)",
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "ha-influx"
+     },
+     "rawQuery": true,
+     "resultFormat": "time_series",
+     "query": "SELECT last(\"value\") FROM \"SEK/kWh\" WHERE \"entity_id\"='haupthaus_electricity_price' AND $timeFilter GROUP BY time($__interval) fill(previous)",
+     "alias": "Preis"
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "suffix: SEK/kWh",
+     "custom": {
+      "lineWidth": 1,
+      "fillOpacity": 20,
+      "showPoints": "never",
+      "spanNulls": true,
+      "lineInterpolation": "stepAfter"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "mean",
+      "max"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    }
+   },
+   "id": 13,
+   "gridPos": {
+    "x": 0,
+    "y": 31,
+    "w": 24,
+    "h": 7
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "ha-influx"
+   }
+  }
+ ],
+ "editable": true
+}
