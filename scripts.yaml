@@ -311,3 +311,56 @@ heizung_benachrichtigen:
         title: '{{ titel }}'
         message: '{{ nachricht }}'
         data: '{{ push }}'
+stromlast_benachrichtigen:
+  alias: Stromlast – Push mit Phasen und Verbrauchern
+  description: Schickt eine Push-Nachricht mit den Strömen pro Phase (Tibber Pulse)
+    und einer Liste der Geräte, die gerade Strom ziehen.
+  mode: queued
+  fields:
+    titel:
+      description: Überschrift der Nachricht
+      example: Überlast auf L1
+  sequence:
+  - variables:
+      l1: '{{ states(''sensor.tibber_pulse_haupthaus_current_l1'') | float(0) }}'
+      l2: '{{ states(''sensor.tibber_pulse_haupthaus_current_l2'') | float(0) }}'
+      l3: '{{ states(''sensor.tibber_pulse_haupthaus_current_l3'') | float(0) }}'
+      leistung: '{{ states(''sensor.tibber_pulse_haupthaus_power'') | float(0) | round(0)
+        | int }}'
+      verbraucher: >-
+        {% set ns = namespace(z=[]) %}
+        {% for s in states.sensor
+             | selectattr('attributes.device_class', 'defined')
+             | selectattr('attributes.device_class', 'eq', 'power')
+             | rejectattr('entity_id', 'search', 'tibber') %}
+          {% set w = s.state | float(0) %}
+          {% if s.attributes.unit_of_measurement == 'kW' %}{% set w = w * 1000 %}{% endif %}
+          {% if w >= 50 %}{% set ns.z = ns.z + ['• ' ~ s.name ~ ': ' ~ (w | round(0) | int) ~ ' W'] %}{% endif %}
+        {% endfor %}
+        {% set zonen = ['100','200','300','400']
+             | map('regex_replace', '^(.*)$', 'sensor.hob_cooking_hob_status_zone_\\1_powerlevel')
+             | map('states') | reject('in', ['Off','unknown','unavailable']) | list %}
+        {% if zonen | count > 0 %}{% set ns.z = ns.z + ['• Kochfeld: ' ~ zonen | count ~ ' Zone(n) an'] %}{% endif %}
+        {% set heru = states('sensor.heru_current_heating_power') | float(0) %}
+        {% if heru >= 5 %}{% set ns.z = ns.z + ['• HERU Nachheizregister: ' ~ heru | round(0) | int ~ ' %'] %}{% endif %}
+        {% if is_state('switch.garden_badtunna_pump', 'on') %}{% set ns.z = ns.z + ['• Badetonne Pumpe an'] %}{% endif %}
+        {{ ns.z | join('\n') if ns.z else '• (keine messbaren Einzelverbraucher – Ursache unbekannt)' }}
+  - action: notify.mobile_app_bbr_mobil
+    data:
+      title: '{{ titel }}'
+      message: 'L1 {{ l1 }} A · L2 {{ l2 }} A · L3 {{ l3 }} A (Sicherung 20 A)
+
+        Gesamt: {{ leistung }} W
+
+
+        Gemessen an:
+
+        {{ verbraucher }}'
+      data:
+        tag: stromlast
+        channel: Stromwarnung
+        importance: high
+        priority: high
+        ttl: 0
+        notification_icon: mdi:flash-alert
+        color: '#d32f2f'

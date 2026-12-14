@@ -1232,3 +1232,43 @@
         target:
           entity_id: switch.heru_away_mode
   mode: single
+- id: stromlast_ueberlast_phase
+  alias: Strom – Überlast auf einer Phase
+  description: Push, wenn eine Phase länger als 30 s über 18 A liegt (Hauptsicherung
+    20 A). Danach 15 min Pause, damit es nicht dauernd piept.
+  triggers:
+  - trigger: numeric_state
+    entity_id:
+    - sensor.tibber_pulse_haupthaus_current_l1
+    - sensor.tibber_pulse_haupthaus_current_l2
+    - sensor.tibber_pulse_haupthaus_current_l3
+    above: 18
+    for:
+      seconds: 30
+  actions:
+  - action: script.stromlast_benachrichtigen
+    data:
+      titel: '⚡ Überlast auf {{ trigger.entity_id[-2:] | upper if trigger is defined
+        and trigger.entity_id is defined else ''einer Phase'' }} (über 18 A)'
+  - delay:
+      minutes: 15
+  mode: single
+- id: stromlast_schieflast
+  alias: Strom – Schieflast zwischen den Phasen
+  description: Push, wenn zwischen stärkster und schwächster Phase länger als 2 min
+    mehr als 12 A Unterschied liegt. Danach 30 min Pause.
+  triggers:
+  - trigger: template
+    value_template: >-
+      {% set p = ['l1','l2','l3'] | map('regex_replace', '^(.*)$', 'sensor.tibber_pulse_haupthaus_current_\\1')
+         | map('states') | map('float', 0) | list %}
+      {{ (p | max) - (p | min) > 12 }}
+    for:
+      minutes: 2
+  actions:
+  - action: script.stromlast_benachrichtigen
+    data:
+      titel: ⚖️ Schieflast zwischen den Phasen
+  - delay:
+      minutes: 30
+  mode: single
