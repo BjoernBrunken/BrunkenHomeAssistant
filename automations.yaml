@@ -1189,3 +1189,46 @@
         target:
           entity_id: switch.heru_away_mode
   mode: single
+- id: heru_grundlast_nachts_reduziert
+  alias: 'HERU: Grundlast nachts 23–6 Uhr reduziert'
+  description: 'Täglich von 23 bis 6 Uhr Abwesenheitsmodus (Stufe Minimum: Abluft
+    20 %, Zuluft 17 % statt 40/35 %). Um 6 Uhr wieder aus – aber nur, wenn der Modus
+    seit gestern 23 Uhr eingeschaltet wurde, damit ein manuell gesetzter Abwesenheitsmodus
+    (Urlaub) bestehen bleibt. Boost (Bad-Feuchte) hat Vorrang.'
+  triggers:
+  - trigger: time
+    at: '23:00:00'
+    id: start
+  - trigger: time
+    at: 06:00:00
+    id: ende
+  conditions:
+  - condition: state
+    entity_id: switch.heru_power
+    state: 'on'
+  actions:
+  - choose:
+    - conditions:
+      - condition: trigger
+        id: start
+      - condition: state
+        entity_id: switch.heru_away_mode
+        state: 'off'
+      sequence:
+      - action: switch.turn_on
+        target:
+          entity_id: switch.heru_away_mode
+    - conditions:
+      - condition: trigger
+        id: ende
+      - condition: state
+        entity_id: switch.heru_away_mode
+        state: 'on'
+      - condition: template
+        value_template: '{{ states.switch.heru_away_mode.last_changed >= today_at(''23:00'')
+          - timedelta(days=1) }}'
+      sequence:
+      - action: switch.turn_off
+        target:
+          entity_id: switch.heru_away_mode
+  mode: single
