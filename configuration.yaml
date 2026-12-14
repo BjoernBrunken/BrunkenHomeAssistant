@@ -38,3 +38,15 @@ input_select:
     initial: Bandit Rock
     icon: mdi:radio
 
+
+# Langzeit-Speicherung für Grafana (InfluxDB 1.8 auf unraid, DB "homeassistant")
+# Verbindung (URL/DB) ist seit HA 2026 als Integration in der UI angelegt, hier nur Filter/Optionen.
+# Messung = Einheit (W, kWh, SEK/kWh, °C ...), Tag entity_id = Sensorname
+influxdb:
+  default_measurement: state
+  max_retries: 3
+  tags:
+    source: homeassistant
+  include:
+    domains:
+      - sensor
